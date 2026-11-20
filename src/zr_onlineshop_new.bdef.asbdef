@@ -1,0 +1,65 @@
+managed with additional save with full data
+implementation in class zbp_r_onlineshop_new unique;
+strict ( 2 );
+with draft;
+extensible;
+
+define behavior for ZR_ONLINESHOP_NEW alias ZRONLINESHOPNEW
+persistent table zonlineshop_new
+extensible
+draft table ZONLINESHOP_NEWD
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( readonly )
+    Creationdate,
+    OrderId,
+    LocalCreatedBy,
+    LocalCreatedAt,
+    LocalLastChangedBy,
+    LocalLastChangedAt,
+    LastChangedAt;
+
+  field ( numbering : managed, readonly )
+    OrderUuid;
+
+  field ( mandatory )
+    Ordereditem;
+
+  create;
+  update;
+  delete;
+
+  event ItemIsOrdered parameter ZA_ItemOrdered;
+  event ItemIsUpdated parameter ZA_ItemOrdered;
+  event ItemIsDeleted;
+
+  determination setInitialData on modify { create; }
+
+  side effects
+  {
+    field Ordereditem affects field OrderId, field Creationdate, field Deliverydate;
+    determine action Prepare executed on field Ordereditem affects field OrderId, field Creationdate, field Deliverydate, messages;
+  }
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZONLINESHOP_NEW corresponding extensible
+  {
+    OrderUuid          = ORDER_UUID;
+    OrderId            = ORDER_ID;
+    Ordereditem        = ORDEREDITEM;
+    Deliverydate       = DELIVERYDATE;
+    Creationdate       = CREATIONDATE;
+    LocalCreatedBy     = LOCAL_CREATED_BY;
+    LocalCreatedAt     = LOCAL_CREATED_AT;
+    LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+    LastChangedAt      = LAST_CHANGED_AT;
+  }
+}

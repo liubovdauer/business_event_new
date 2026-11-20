@@ -1,0 +1,5 @@
+CLASS zbp_r_onlineshop_new DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zr_onlineshop_new.
+ENDCLASS.
+
+CLASS zbp_r_onlineshop_new IMPLEMENTATION.
+ENDCLASS.
