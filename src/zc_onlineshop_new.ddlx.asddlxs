@@ -1,0 +1,89 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'Online Order',
+  typeNamePlural: 'Online Orders',
+  title: { type: #STANDARD, value: 'OrderId' },
+  description: { type: #STANDARD, value: 'Ordereditem' }
+}
+annotate entity ZC_ONLINESHOP_NEW with
+{
+  /* ----------------------------------------------------------- */
+  /* FACETS (Das Layout-Gerüst für die Detailseite)              */
+  /* ----------------------------------------------------------- */
+  @UI.facet: [
+    {
+      id:              'GeneralInfo',
+      type:            #COLLECTION,
+      label:           'General Information',
+      position:        10
+    },
+    {
+      id:              'OrderDetails',
+      purpose:         #STANDARD,
+      type:            #IDENTIFICATION_REFERENCE,
+      label:           'Order Details',
+      parentId:        'GeneralInfo',
+      position:        10
+    },
+    {
+      id:              'AdminInfo',
+      purpose:         #STANDARD,
+      type:            #FIELDGROUP_REFERENCE,
+      label:           'Administrative Data',
+      parentId:        'GeneralInfo',
+      targetQualifier: 'AdminGroup',
+      position:        20
+    }
+  ]
+
+  /* ----------------------------------------------------------- */
+  /* FELDER (Zuweisung zu Spalten, Filtern und Blöcken)         */
+  /* ----------------------------------------------------------- */
+  
+  @UI.hidden: true
+  OrderUuid;
+  
+  @EndUserText.label: 'Order ID'
+  @UI.identification: [ { position: 10 } ]
+  @UI.lineItem: [ { position: 10 } ]
+  @UI.selectionField: [ { position: 10 } ]
+  OrderId;
+  
+  @EndUserText.label: 'Ordered Item'
+  @UI.identification: [ { position: 20 } ]
+  @UI.lineItem: [ { position: 20 } ]
+  @UI.selectionField: [ { position: 20 } ]
+  Ordereditem;
+  
+  @EndUserText.label: 'Delivery Date'
+  @UI.identification: [ { position: 30 } ]
+  @UI.selectionField: [ { position: 30 } ]
+  Deliverydate;
+  
+  @EndUserText.label: 'Creation Date'
+  @UI.identification: [ { position: 40 } ]
+  @UI.lineItem: [ { position: 40 } ]
+  Creationdate;
+  
+  /* Admin-Felder: Per FieldGroup sauber nach rechts gruppiert */
+
+  @EndUserText.label: 'Created By'
+  @UI.fieldGroup: [ { qualifier: 'AdminGroup', position: 10 } ]
+  LocalCreatedBy;
+  
+  @EndUserText.label: 'Created At'
+  @UI.fieldGroup: [ { qualifier: 'AdminGroup', position: 20 } ]
+  LocalCreatedAt;
+  
+  @EndUserText.label: 'Last Changed By'
+  @UI.fieldGroup: [ { qualifier: 'AdminGroup', position: 30 } ]
+  LocalLastChangedBy;
+  
+  @EndUserText.label: 'Local Last Changed At'
+  @UI.fieldGroup: [ { qualifier: 'AdminGroup', position: 40 } ]
+  LocalLastChangedAt;
+  
+  @EndUserText.label: 'Total Last Changed At'
+  @UI.fieldGroup: [ { qualifier: 'AdminGroup', position: 50 } ]
+  LastChangedAt;
+}

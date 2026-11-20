@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for ONLINESHOP_NEW'
+define service ZSB_ONLINESHOP_NEW {
+  expose ZC_ONLINESHOP_NEW as ONLINESHOP_NEW;
+}
